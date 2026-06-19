@@ -1,0 +1,1178 @@
+2026-06-20 01:46:41,025 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 01:46:41,025 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 01:46:41,025 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 01:46:41,025 | INFO | ai_controller.py:28 | Model    : gemini-2.5-flash
+2026-06-20 01:46:41,025 | INFO | ai_controller.py:29 | Message  : Hello, What's Your name
+2026-06-20 01:46:41,025 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 01:46:41,025 | INFO | ai_service.py:26 | Loading Provider...
+2026-06-20 01:46:41,072 | INFO | ai_service.py:30 | Provider Loaded : gemini
+2026-06-20 01:46:42,611 | INFO | ai_service.py:40 | Provider Returned
+2026-06-20 01:46:42,611 | INFO | ai_service.py:41 | <class 'google.genai.types.GenerateContentResponse'>
+2026-06-20 01:46:42,611 | INFO | ai_controller.py:41 | ================================================================================
+2026-06-20 01:46:42,611 | INFO | ai_controller.py:42 | AI RESPONSE
+2026-06-20 01:46:42,611 | INFO | ai_controller.py:43 | <class 'google.genai.types.GenerateContentResponse'>
+2026-06-20 01:46:42,611 | INFO | ai_controller.py:44 | sdk_http_response=HttpResponse(
+  headers=<dict len=12>
+) candidates=[Candidate(
+  content=Content(
+    parts=[
+      Part(
+        text='I do not have a name. I am a large language model, trained by Google.'
+      ),
+    ],
+    role='model'
+  ),
+  finish_reason=<FinishReason.STOP: 'STOP'>,
+  index=0
+)] create_time=None model_version='gemini-2.5-flash' prompt_feedback=None response_id='qaM1aqPPJ4jYjuMPl5bj4QQ' usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=18,
+  prompt_token_count=8,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=8
+    ),
+  ],
+  thoughts_token_count=25,
+  total_token_count=51
+) model_status=None automatic_function_calling_history=[] parsed=None
+2026-06-20 01:46:42,612 | INFO | ai_controller.py:45 | ================================================================================
+2026-06-20 01:46:42,612 | ERROR | ai_controller.py:55 | ================================================================================
+2026-06-20 01:46:42,612 | ERROR | ai_controller.py:56 | AI CONTROLLER ERROR
+2026-06-20 01:46:42,612 | ERROR | ai_controller.py:57 | 1 validation error for ChatResponse
+response
+  Input should be a valid string [type=string_type, input_value=GenerateContentResponse(
+...tal_token_count=51
+  )
+), input_type=GenerateContentResponse]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+2026-06-20 01:46:42,613 | ERROR | ai_controller.py:58 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 47, in chat
+    return ChatResponse(
+           ^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ChatResponse
+response
+  Input should be a valid string [type=string_type, input_value=GenerateContentResponse(
+...tal_token_count=51
+  )
+), input_type=GenerateContentResponse]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+
+2026-06-20 01:46:42,613 | ERROR | ai_controller.py:59 | ================================================================================
+2026-06-20 01:46:42,616 | ERROR | exceptions.py:45 | 
+Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/routers/ai_router.py", line 21, in chat
+    return await controller.chat(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 47, in chat
+    return ChatResponse(
+           ^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ChatResponse
+response
+  Input should be a valid string [type=string_type, input_value=GenerateContentResponse(
+...tal_token_count=51
+  )
+), input_type=GenerateContentResponse]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+
+2026-06-20 01:58:13,650 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 01:58:13,650 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 01:58:13,650 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 01:58:13,650 | INFO | ai_controller.py:28 | Model    : gemini-2.5-flash
+2026-06-20 01:58:13,650 | INFO | ai_controller.py:29 | Message  : Hello, What's Your name
+2026-06-20 01:58:13,650 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 01:58:13,650 | INFO | ai_service.py:17 | ================================================================================
+2026-06-20 01:58:13,650 | INFO | ai_service.py:18 | ENTER AI SERVICE
+2026-06-20 01:58:13,699 | INFO | ai_service.py:22 | Provider Class : GeminiProvider
+2026-06-20 01:58:15,385 | INFO | ai_service.py:32 | ================================================================================
+2026-06-20 01:58:15,385 | INFO | ai_service.py:33 | RETURN FROM PROVIDER
+2026-06-20 01:58:15,385 | INFO | ai_service.py:34 | TYPE : <class 'google.genai.types.GenerateContentResponse'>
+2026-06-20 01:58:15,385 | INFO | ai_service.py:35 | VALUE : sdk_http_response=HttpResponse(
+  headers=<dict len=12>
+) candidates=[Candidate(
+  content=Content(
+    parts=[
+      Part(
+        text='I do not have a name. I am a large language model, trained by Google.'
+      ),
+    ],
+    role='model'
+  ),
+  finish_reason=<FinishReason.STOP: 'STOP'>,
+  index=0
+)] create_time=None model_version='gemini-2.5-flash' prompt_feedback=None response_id='XqY1aq6oCvyCqfkPyI7tgAk' usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=18,
+  prompt_token_count=8,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=8
+    ),
+  ],
+  thoughts_token_count=152,
+  total_token_count=178
+) model_status=None automatic_function_calling_history=[] parsed=None
+2026-06-20 01:58:15,385 | INFO | ai_service.py:36 | ================================================================================
+2026-06-20 01:58:15,385 | INFO | ai_controller.py:41 | ================================================================================
+2026-06-20 01:58:15,385 | INFO | ai_controller.py:42 | AI RESPONSE
+2026-06-20 01:58:15,385 | INFO | ai_controller.py:43 | <class 'google.genai.types.GenerateContentResponse'>
+2026-06-20 01:58:15,385 | INFO | ai_controller.py:44 | sdk_http_response=HttpResponse(
+  headers=<dict len=12>
+) candidates=[Candidate(
+  content=Content(
+    parts=[
+      Part(
+        text='I do not have a name. I am a large language model, trained by Google.'
+      ),
+    ],
+    role='model'
+  ),
+  finish_reason=<FinishReason.STOP: 'STOP'>,
+  index=0
+)] create_time=None model_version='gemini-2.5-flash' prompt_feedback=None response_id='XqY1aq6oCvyCqfkPyI7tgAk' usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=18,
+  prompt_token_count=8,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=8
+    ),
+  ],
+  thoughts_token_count=152,
+  total_token_count=178
+) model_status=None automatic_function_calling_history=[] parsed=None
+2026-06-20 01:58:15,386 | INFO | ai_controller.py:45 | ================================================================================
+2026-06-20 01:58:15,386 | ERROR | ai_controller.py:55 | ================================================================================
+2026-06-20 01:58:15,386 | ERROR | ai_controller.py:56 | AI CONTROLLER ERROR
+2026-06-20 01:58:15,386 | ERROR | ai_controller.py:57 | 1 validation error for ChatResponse
+response
+  Input should be a valid string [type=string_type, input_value=GenerateContentResponse(
+...al_token_count=178
+  )
+), input_type=GenerateContentResponse]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+2026-06-20 01:58:15,387 | ERROR | ai_controller.py:58 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 47, in chat
+    return ChatResponse(
+           ^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ChatResponse
+response
+  Input should be a valid string [type=string_type, input_value=GenerateContentResponse(
+...al_token_count=178
+  )
+), input_type=GenerateContentResponse]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+
+2026-06-20 01:58:15,387 | ERROR | ai_controller.py:59 | ================================================================================
+2026-06-20 01:58:15,390 | ERROR | exceptions.py:45 | 
+Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/routers/ai_router.py", line 21, in chat
+    return await controller.chat(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 47, in chat
+    return ChatResponse(
+           ^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ChatResponse
+response
+  Input should be a valid string [type=string_type, input_value=GenerateContentResponse(
+...al_token_count=178
+  )
+), input_type=GenerateContentResponse]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+
+2026-06-20 02:00:12,610 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 02:00:12,611 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 02:00:12,611 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 02:00:12,611 | INFO | ai_controller.py:28 | Model    : gemini-2.5-flash
+2026-06-20 02:00:12,611 | INFO | ai_controller.py:29 | Message  : Hello, What's Your name
+2026-06-20 02:00:12,611 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 02:00:12,611 | INFO | ai_service.py:29 | ================================================================================
+2026-06-20 02:00:12,611 | INFO | ai_service.py:30 | ENTER AI SERVICE
+2026-06-20 02:00:13,866 | INFO | ai_service.py:41 | ================================================================================
+2026-06-20 02:00:13,866 | INFO | ai_service.py:42 | AI SERVICE RETURN TYPE : <class 'str'>
+2026-06-20 02:00:13,866 | INFO | ai_service.py:43 | AI SERVICE RETURN VALUE : I am a large language model, trained by Google.
+2026-06-20 02:00:13,866 | INFO | ai_service.py:44 | ================================================================================
+2026-06-20 02:00:13,866 | INFO | ai_controller.py:41 | ================================================================================
+2026-06-20 02:00:13,866 | INFO | ai_controller.py:42 | AI RESPONSE
+2026-06-20 02:00:13,866 | INFO | ai_controller.py:43 | <class 'str'>
+2026-06-20 02:00:13,866 | INFO | ai_controller.py:44 | I am a large language model, trained by Google.
+2026-06-20 02:00:13,866 | INFO | ai_controller.py:45 | ================================================================================
+2026-06-20 02:00:39,601 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 02:00:39,601 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 02:00:39,601 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 02:00:39,601 | INFO | ai_controller.py:28 | Model    : gemini-2.5-flash
+2026-06-20 02:00:39,601 | INFO | ai_controller.py:29 | Message  : List my instance
+2026-06-20 02:00:39,601 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 02:00:39,601 | INFO | ai_service.py:29 | ================================================================================
+2026-06-20 02:00:39,601 | INFO | ai_service.py:30 | ENTER AI SERVICE
+2026-06-20 02:00:43,350 | ERROR | ai_service.py:49 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 57, in chat
+    tool_result = await ToolExecutor.execute(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/tools/executor.py", line 14, in execute
+    return await tool.execute(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/tools/aws/ec2.py", line 26, in execute
+    response = ec2.describe_instances()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 196, in _send_request
+    request = self.create_request(request_dict, operation_model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 132, in create_request
+    self._event_emitter.emit(
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/signers.py", line 108, in handler
+    return self.sign(operation_name, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/signers.py", line 200, in sign
+    auth.add_auth(request)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/auth.py", line 429, in add_auth
+    raise NoCredentialsError()
+botocore.exceptions.NoCredentialsError: Unable to locate credentials
+
+2026-06-20 02:00:43,350 | ERROR | ai_controller.py:55 | ================================================================================
+2026-06-20 02:00:43,350 | ERROR | ai_controller.py:56 | AI CONTROLLER ERROR
+2026-06-20 02:00:43,350 | ERROR | ai_controller.py:57 | Unable to locate credentials
+2026-06-20 02:00:43,351 | ERROR | ai_controller.py:58 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 57, in chat
+    tool_result = await ToolExecutor.execute(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/tools/executor.py", line 14, in execute
+    return await tool.execute(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/tools/aws/ec2.py", line 26, in execute
+    response = ec2.describe_instances()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 196, in _send_request
+    request = self.create_request(request_dict, operation_model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 132, in create_request
+    self._event_emitter.emit(
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/signers.py", line 108, in handler
+    return self.sign(operation_name, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/signers.py", line 200, in sign
+    auth.add_auth(request)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/auth.py", line 429, in add_auth
+    raise NoCredentialsError()
+botocore.exceptions.NoCredentialsError: Unable to locate credentials
+
+2026-06-20 02:00:43,351 | ERROR | ai_controller.py:59 | ================================================================================
+2026-06-20 02:00:43,354 | ERROR | exceptions.py:45 | 
+Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/routers/ai_router.py", line 21, in chat
+    return await controller.chat(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 57, in chat
+    tool_result = await ToolExecutor.execute(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/tools/executor.py", line 14, in execute
+    return await tool.execute(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/tools/aws/ec2.py", line 26, in execute
+    response = ec2.describe_instances()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 196, in _send_request
+    request = self.create_request(request_dict, operation_model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 132, in create_request
+    self._event_emitter.emit(
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/signers.py", line 108, in handler
+    return self.sign(operation_name, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/signers.py", line 200, in sign
+    auth.add_auth(request)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/botocore/auth.py", line 429, in add_auth
+    raise NoCredentialsError()
+botocore.exceptions.NoCredentialsError: Unable to locate credentials
+
+2026-06-20 02:07:33,759 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 02:07:33,759 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 02:07:33,759 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 02:07:33,759 | INFO | ai_controller.py:28 | Model    : gemini-2.5-flash
+2026-06-20 02:07:33,759 | INFO | ai_controller.py:29 | Message  : List my instance
+2026-06-20 02:07:33,759 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 02:07:33,759 | INFO | ai_service.py:29 | ================================================================================
+2026-06-20 02:07:33,759 | INFO | ai_service.py:30 | ENTER AI SERVICE
+2026-06-20 02:07:35,750 | ERROR | ai_service.py:49 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 90, in chat
+    final_response = await provider_instance.chat(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 24.307642407s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}
+
+2026-06-20 02:07:35,750 | ERROR | ai_controller.py:55 | ================================================================================
+2026-06-20 02:07:35,750 | ERROR | ai_controller.py:56 | AI CONTROLLER ERROR
+2026-06-20 02:07:35,750 | ERROR | ai_controller.py:57 | 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 24.307642407s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}
+2026-06-20 02:07:35,751 | ERROR | ai_controller.py:58 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 90, in chat
+    final_response = await provider_instance.chat(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 24.307642407s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}
+
+2026-06-20 02:07:35,751 | ERROR | ai_controller.py:59 | ================================================================================
+2026-06-20 02:07:35,753 | ERROR | exceptions.py:45 | 
+Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/routers/ai_router.py", line 21, in chat
+    return await controller.chat(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 90, in chat
+    final_response = await provider_instance.chat(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 24.307642407s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}
+
+2026-06-20 02:08:10,457 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 02:08:10,457 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 02:08:10,457 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 02:08:10,457 | INFO | ai_controller.py:28 | Model    : gemini-1.5-flash
+2026-06-20 02:08:10,457 | INFO | ai_controller.py:29 | Message  : List my instance
+2026-06-20 02:08:10,457 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 02:08:10,457 | INFO | ai_service.py:29 | ================================================================================
+2026-06-20 02:08:10,457 | INFO | ai_service.py:30 | ENTER AI SERVICE
+2026-06-20 02:08:10,759 | ERROR | ai_service.py:49 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 34, in chat
+    response = await provider_instance.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+
+2026-06-20 02:08:10,759 | ERROR | ai_controller.py:55 | ================================================================================
+2026-06-20 02:08:10,759 | ERROR | ai_controller.py:56 | AI CONTROLLER ERROR
+2026-06-20 02:08:10,759 | ERROR | ai_controller.py:57 | 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-06-20 02:08:10,760 | ERROR | ai_controller.py:58 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 34, in chat
+    response = await provider_instance.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+
+2026-06-20 02:08:10,760 | ERROR | ai_controller.py:59 | ================================================================================
+2026-06-20 02:08:10,763 | ERROR | exceptions.py:45 | 
+Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/routers/ai_router.py", line 21, in chat
+    return await controller.chat(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 34, in chat
+    response = await provider_instance.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+
+2026-06-20 02:08:25,867 | INFO | ai_controller.py:25 | ================================================================================
+2026-06-20 02:08:25,868 | INFO | ai_controller.py:26 | AI CHAT REQUEST RECEIVED
+2026-06-20 02:08:25,868 | INFO | ai_controller.py:27 | Provider : gemini
+2026-06-20 02:08:25,868 | INFO | ai_controller.py:28 | Model    : gemini-2.0-flash
+2026-06-20 02:08:25,868 | INFO | ai_controller.py:29 | Message  : List my instance
+2026-06-20 02:08:25,868 | INFO | ai_controller.py:30 | ================================================================================
+2026-06-20 02:08:25,868 | INFO | ai_service.py:29 | ================================================================================
+2026-06-20 02:08:25,868 | INFO | ai_service.py:30 | ENTER AI SERVICE
+2026-06-20 02:08:26,327 | ERROR | ai_service.py:49 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 34, in chat
+    response = await provider_instance.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 33.712569882s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}
+
+2026-06-20 02:08:26,327 | ERROR | ai_controller.py:55 | ================================================================================
+2026-06-20 02:08:26,327 | ERROR | ai_controller.py:56 | AI CONTROLLER ERROR
+2026-06-20 02:08:26,327 | ERROR | ai_controller.py:57 | 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 33.712569882s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}
+2026-06-20 02:08:26,328 | ERROR | ai_controller.py:58 | Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 34, in chat
+    response = await provider_instance.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 33.712569882s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}
+
+2026-06-20 02:08:26,328 | ERROR | ai_controller.py:59 | ================================================================================
+2026-06-20 02:08:26,329 | ERROR | exceptions.py:45 | 
+Traceback (most recent call last):
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/routers/ai_router.py", line 21, in chat
+    return await controller.chat(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/controllers/ai_controller.py", line 34, in chat
+    response = await self.service.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/services/ai_service.py", line 34, in chat
+    response = await self.agent.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/agent/services/agent_service.py", line 34, in chat
+    response = await provider_instance.chat(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/app/modules/ai/providers/gemini/provider.py", line 60, in chat
+    response = await asyncio.to_thread(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6465, in generate_content
+    return self._generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4916, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1388, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/var/www/html/AI-Projects/cloudops-ai-backend/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 33.712569882s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}
+
